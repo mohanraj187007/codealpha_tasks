@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>College Admission FAQ Chatbot</title>
+  <!--
+    This file is the main HTML page served by Flask.
+    Flask looks for it in the /templates/ folder.
+    It loads style.css and script.js from the /static/ folder.
+  -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  <!--
+    {{ url_for('static', filename='style.css') }} is Jinja2 templating.
+    Flask converts it to: /static/style.css
+    This is the correct way to link files in Flask — never hardcode paths.
+  -->
+</head>
+<body>
+
+  <!-- =====================================================
+       BACKGROUND BLOBS — purely decorative gradient orbs
+       ===================================================== -->
+  <div class="bg-blob blob-1"></div>
+  <div class="bg-blob blob-2"></div>
+  <div class="bg-blob blob-3"></div>
+
+  <!-- =====================================================
+       MAIN CHATBOT CARD
+       ===================================================== -->
+  <div class="chat-wrapper">
+
+    <!-- ── HEADER ── -->
+    <div class="chat-header">
+      <div class="header-icon">🎓</div>
+      <div class="header-text">
+        <h1>Admission Advisor</h1>
+        <p class="status"><span class="status-dot"></span> Online — ask me anything</p>
+      </div>
+    </div>
+
+    <!-- ── CHAT MESSAGES AREA ── -->
+    <!-- All messages (user + bot) are injected here by script.js -->
+    <div class="chat-messages" id="chatMessages">
+
+      <!-- Welcome message shown when page loads -->
+      <div class="message bot-message">
+        <div class="avatar bot-avatar">🎓</div>
+        <div class="bubble bot-bubble">
+          <p>Hello! I'm your <strong>College Admission Advisor</strong>. I can help you with:</p>
+          <ul class="topic-list">
+            <li>📋 Admission process &amp; documents</li>
+            <li>💰 Fees, scholarships &amp; refunds</li>
+            <li>🏠 Hostel &amp; transport</li>
+            <li>📚 Courses, duration &amp; exams</li>
+            <li>📞 Helpline &amp; accreditation</li>
+          </ul>
+          <p>Type your question below to get started!</p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ── INPUT AREA ── -->
+    <div class="chat-input-area">
+      <input
+        type="text"
+        id="userInput"
+        class="chat-input"
+        placeholder="Ask about fees, hostel, courses…"
+        autocomplete="off"
+        maxlength="300"
+      />
+      <button id="sendBtn" class="send-btn" title="Send message">
+        <!-- Paper-plane SVG icon -->
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="22" y1="2" x2="11" y2="13"></line>
+          <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Quick-topic chips — clicking them auto-fills the input -->
+    <div class="chips-row">
+      <button class="chip" data-q="What are the fees?">💰 Fees</button>
+      <button class="chip" data-q="Is hostel available?">🏠 Hostel</button>
+      <button class="chip" data-q="What courses are offered?">📚 Courses</button>
+      <button class="chip" data-q="How do I apply?">📋 Apply</button>
+      <button class="chip" data-q="Is there a scholarship?">🎓 Scholarship</button>
+    </div>
+
+  </div><!-- /.chat-wrapper -->
+
+  <!-- Load JavaScript (must come AFTER the HTML elements above) -->
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>

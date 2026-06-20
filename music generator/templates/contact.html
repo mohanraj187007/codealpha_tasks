@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}Contact — NeuralNote{% endblock %}
+
+{% block content %}
+<header class="page-header">
+  <div class="container">
+    <span class="kicker">Contact</span>
+    <h1>Questions about the pipeline?</h1>
+    <p>This is a demo form for the project template — wire it up to a mail service or ticketing API when you're ready.</p>
+  </div>
+</header>
+
+<section class="section" style="padding-top:0;">
+  <div class="container split">
+    <div class="panel">
+      <form id="contact-form">
+        <div class="field">
+          <label for="contact-name">Name</label>
+          <input type="text" id="contact-name" name="name" placeholder="Ada Lovelace" required>
+        </div>
+        <div class="field">
+          <label for="contact-email">Email</label>
+          <input type="email" id="contact-email" name="email" placeholder="ada@example.com" required>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="contact-subject">Subject</label>
+            <input type="text" id="contact-subject" name="subject" placeholder="Question about training time">
+          </div>
+        </div>
+        <div class="field">
+          <label for="contact-message">Message</label>
+          <textarea id="contact-message" name="message" rows="5" placeholder="What's on your mind?" required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Send message</button>
+      </form>
+    </div>
+
+    <div>
+      <h3 style="font-size:1.05rem; margin-bottom:14px;">Before you ask</h3>
+      <div class="timeline">
+        <div class="timeline-item">
+          <h4>"Generate Music" says no model found</h4>
+          <p>Visit the Training page and run a training pass first — model.h5 doesn't exist until that finishes.</p>
+        </div>
+        <div class="timeline-item">
+          <h4>Training seems slow</h4>
+          <p>CPU training on a small dataset is fine for a handful of epochs, but 100+ epochs will take a while without a GPU build of TensorFlow.</p>
+        </div>
+        <div class="timeline-item">
+          <h4>Where do files get saved?</h4>
+          <p>Everywhere — model.h5, generated_music.mid, dataset/, notes.pkl — uses an absolute path resolved from the project folder, defined once in utils.py.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

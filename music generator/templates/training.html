@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+{% block title %}Training — NeuralNote{% endblock %}
+
+{% block content %}
+<header class="page-header">
+  <div class="container">
+    <span class="kicker">Stage 3</span>
+    <h1>Train the LSTM</h1>
+    <p>Builds and trains the 3-layer LSTM on your dataset. Preprocessing runs automatically as part of this step.</p>
+  </div>
+</header>
+
+<section class="section" style="padding-top:0;">
+  <div class="container">
+
+    <div class="steps">
+      <div class="step {{ 'complete' if dataset_exists else 'active' }}">
+        <div class="step-num">01</div>
+        <h4>Dataset</h4>
+        <p>{{ "Ready — MIDI files found." if dataset_exists else "Not created yet." }}</p>
+      </div>
+      <div class="step {{ 'active' if dataset_exists and not model_exists else '' }}">
+        <div class="step-num">02</div>
+        <h4>Preprocess</h4>
+        <p>Runs automatically when training starts.</p>
+      </div>
+      <div class="step {{ 'active' if dataset_exists and not model_exists else '' }}">
+        <div class="step-num">03</div>
+        <h4>Train LSTM</h4>
+        <p>3 layers, dropout, early stopping.</p>
+      </div>
+      <div class="step {{ 'complete' if model_exists else '' }}">
+        <div class="step-num">04</div>
+        <h4>Model saved</h4>
+        <p>{{ "model.h5 is ready." if model_exists else "Awaiting training." }}</p>
+      </div>
+    </div>
+
+    {% if not dataset_exists %}
+    <div class="empty-state">
+      <h3>No dataset found</h3>
+      <p>You'll need a MIDI dataset before training. Head to the Dataset page and generate one — it only takes a few seconds.</p>
+      <a href="{{ url_for('dataset') }}" class="btn btn-primary">Go to Dataset page →</a>
+    </div>
+    {% else %}
+
+    <div class="split">
+      <div class="panel">
+        <h3 style="font-size:1.05rem; margin-bottom:18px;">Training configuration</h3>
+
+        <div class="field">
+          <label for="epochs-range">Epochs <span class="range-value" id="epochs-value">50</span></label>
+          <div class="range-row">
+            <input type="range" id="epochs-range" min="5" max="200" step="5" value="50">
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="batch-range">Batch size <span class="range-value" id="batch-value">64</span></label>
+          <div class="range-row">
+            <input type="range" id="batch-range" min="8" max="256" step="8" value="64">
+          </div>
+        </div>
+
+        <button id="start-training-btn" class="btn btn-primary btn-block btn-lg">
+          {{ "Train Again" if model_exists else "Start Training" }}
+        </button>
+
+        {% if model_exists %}
+        <p class="mt-16 text-faint" style="font-size:0.82rem;">A trained model already exists at model.h5. Training again will overwrite it once the new run finishes.</p>
+        {% endif %}
+      </div>
+
+      <div class="panel">
+        <h3 style="font-size:1.05rem; margin-bottom:18px;">What happens during training</h3>
+        <p class="mb-16">Preprocessing extracts every note and chord from your dataset and slices them into 50-step input windows. The model then learns to predict the token that follows each window.</p>
+        <p class="mb-16">Early stopping watches the loss curve and restores the best-performing weights if training stalls, so you don't need to babysit the epoch count.</p>
+        <p>Progress below updates live — including the per-epoch loss and accuracy — while the run happens on a background thread.</p>
+      </div>
+    </div>
+
+    <div class="status-panel" id="training-status-panel" style="display:none;">
+      <div class="status-row">
+        <span class="status-label">Training status</span>
+        <span class="status-pct" id="training-progress-pct">0%</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="training-progress-fill"></div>
+      </div>
+      <div class="status-message" id="training-status-msg">Waiting to start…</div>
+    </div>
+
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

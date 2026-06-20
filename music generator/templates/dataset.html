@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}Dataset — NeuralNote{% endblock %}
+
+{% block content %}
+<header class="page-header">
+  <div class="container">
+    <span class="kicker">Stage 1</span>
+    <h1>Build the dataset</h1>
+    <p>Generates 10 distinct MIDI melodies with music21 — different keys, modes, and tempos — and saves them to the dataset/ folder.</p>
+  </div>
+</header>
+
+<section class="section" style="padding-top:0;">
+  <div class="container">
+
+    <div class="flex-between mb-16">
+      <div>
+        {% if dataset_exists %}
+        <span class="badge ok">
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          {{ midi_files|length }} file(s) found
+        </span>
+        {% else %}
+        <span class="badge off">No dataset yet</span>
+        {% endif %}
+      </div>
+      <button id="create-dataset-btn" class="btn btn-primary">
+        {{ "Recreate Dataset" if dataset_exists else "Create Dataset" }}
+      </button>
+    </div>
+
+    <div class="status-panel" id="dataset-status-panel" style="display:none;">
+      <div class="status-row">
+        <span class="status-label">Dataset status</span>
+        <span class="status-pct" id="dataset-progress-pct">0%</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="dataset-progress-fill"></div>
+      </div>
+      <div class="status-message" id="dataset-status-msg">Waiting to start…</div>
+    </div>
+
+    <div class="panel mt-24">
+      <h3 style="font-size:1.05rem; margin-bottom:18px;">MIDI files</h3>
+      {% if midi_files %}
+      <table>
+        <thead>
+          <tr><th>#</th><th>Filename</th><th>Status</th></tr>
+        </thead>
+        <tbody>
+          {% for f in midi_files %}
+          <tr>
+            <td class="mono text-faint">{{ "%02d"|format(loop.index) }}</td>
+            <td>{{ f }}</td>
+            <td><span class="badge ok">ready</span></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      {% else %}
+      <p>No MIDI files yet — click "Create Dataset" above to generate 10 melodies across major and minor keys.</p>
+      {% endif %}
+    </div>
+
+  </div>
+</section>
+{% endblock %}

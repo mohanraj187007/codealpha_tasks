@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}AI Music Generation{% endblock %}</title>
+  <meta name="description" content="Train an LSTM neural network on MIDI melodies and generate original piano music in your browser.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  {% block head %}{% endblock %}
+</head>
+<body>
+  <div class="page-wrap">
+
+    <nav class="navbar">
+      <div class="nav-inner">
+        <a href="{{ url_for('index') }}" class="brand">
+          <svg class="brand-mark" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2" y="4" width="4" height="20" rx="1.5" fill="#e8a23d"/>
+            <rect x="9" y="9" width="4" height="15" rx="1.5" fill="#4fd1c5"/>
+            <rect x="16" y="2" width="4" height="22" rx="1.5" fill="#e8a23d"/>
+            <rect x="23" y="13" width="3" height="11" rx="1.5" fill="#4fd1c5"/>
+          </svg>
+          NeuralNote
+        </a>
+        <div class="nav-links">
+          <a href="{{ url_for('index') }}" class="{{ 'active' if request.path == '/' else '' }}">Home</a>
+          <a href="{{ url_for('about') }}" class="{{ 'active' if request.path == '/about' else '' }}">About</a>
+          <a href="{{ url_for('features') }}" class="{{ 'active' if request.path == '/features' else '' }}">Features</a>
+          <a href="{{ url_for('dataset') }}" class="{{ 'active' if request.path == '/dataset' else '' }}">Dataset</a>
+          <a href="{{ url_for('training') }}" class="{{ 'active' if request.path == '/training' else '' }}">Training</a>
+          <a href="{{ url_for('generator') }}" class="{{ 'active' if request.path == '/generator' else '' }}">Generator</a>
+          <a href="{{ url_for('result') }}" class="{{ 'active' if request.path == '/result' else '' }}">Result</a>
+          <a href="{{ url_for('contact') }}" class="{{ 'active' if request.path == '/contact' else '' }}">Contact</a>
+        </div>
+        <button class="nav-toggle" aria-label="Toggle navigation">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M2 4h14M2 9h14M2 14h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </nav>
+
+    <main>
+      {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p>&copy; 2026 NeuralNote — an LSTM-powered music generation project built with Flask, TensorFlow &amp; music21.</p>
+        <div class="footer-links">
+          <a href="{{ url_for('about') }}">About</a>
+          <a href="{{ url_for('contact') }}">Contact</a>
+          <a href="{{ url_for('features') }}">Features</a>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <div id="toast-container"></div>
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

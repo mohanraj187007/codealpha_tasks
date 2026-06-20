@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block title %}Generator — NeuralNote{% endblock %}
+
+{% block content %}
+<header class="page-header">
+  <div class="container">
+    <span class="kicker">Stage 4</span>
+    <h1>Generate music</h1>
+    <p>Samples a new sequence from the trained model, one note at a time, then renders it to a MIDI file.</p>
+  </div>
+</header>
+
+<section class="section" style="padding-top:0;">
+  <div class="container">
+
+    {% if not model_exists %}
+    <div class="empty-state">
+      <h3>No trained model found</h3>
+      <p>Generation needs a trained model.h5 file first. Head to the Training page to build and train the LSTM.</p>
+      <a href="{{ url_for('training') }}" class="btn btn-primary">Go to Training page →</a>
+    </div>
+    {% else %}
+
+    <div class="split">
+      <div class="panel">
+        <h3 style="font-size:1.05rem; margin-bottom:18px;">Generation settings</h3>
+
+        <div class="field">
+          <label for="notes-range">Number of notes <span class="range-value" id="notes-value">200</span></label>
+          <div class="range-row">
+            <input type="range" id="notes-range" min="50" max="800" step="10" value="200">
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="temp-range">Temperature <span class="range-value" id="temp-value">1.0</span></label>
+          <div class="range-row">
+            <input type="range" id="temp-range" min="0.2" max="1.8" step="0.1" value="1.0">
+          </div>
+          <p class="text-faint mt-8" style="font-size:0.8rem;">Lower = safer and more repetitive. Higher = more varied and unpredictable.</p>
+        </div>
+
+        <button id="generate-btn" class="btn btn-primary btn-block btn-lg" data-model-exists="{{ 'true' if model_exists else 'false' }}">
+          Generate Music
+        </button>
+
+        <div class="badge ok mt-16">
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          model.h5 loaded
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3 style="font-size:1.05rem; margin-bottom:18px;">How sampling works</h3>
+        <p class="mb-16">Generation starts from a random 50-note window pulled from your training data, then predicts the next token, slides the window forward, and repeats.</p>
+        <p class="mb-16">Each prediction is a probability distribution over the vocabulary. Temperature scaling reshapes that distribution before sampling — it doesn't just pick the top choice every time.</p>
+        <p>Once finished, the generated tokens are converted back into music21 notes and chords and written out as generated_music.mid.</p>
+      </div>
+    </div>
+
+    <div class="status-panel" id="generator-status-panel" style="display:none;">
+      <div class="status-row">
+        <span class="status-label">Generation status</span>
+        <span class="status-pct" id="generator-progress-pct">0%</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="generator-progress-fill"></div>
+      </div>
+      <div class="status-message" id="generator-status-msg">Waiting to start…</div>
+    </div>
+
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

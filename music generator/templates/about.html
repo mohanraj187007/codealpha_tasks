@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}About — NeuralNote{% endblock %}
+
+{% block content %}
+<header class="page-header">
+  <div class="container">
+    <span class="kicker">About the project</span>
+    <h1>A small model learning a simple idea: what note comes next?</h1>
+    <p>NeuralNote is a self-contained, end-to-end example of sequence modeling applied to music — built to be readable, not record-breaking.</p>
+  </div>
+</header>
+
+<section class="section" style="padding-top:0;">
+  <div class="container split">
+    <div>
+      <h2 style="font-size:1.4rem; margin-bottom:16px;">Why melodies, and why an LSTM?</h2>
+      <p class="mb-16">Music is sequence data: each note's likelihood depends heavily on the notes before it. That makes it a natural fit for recurrent networks, and LSTMs in particular, which carry a memory cell across time steps to model exactly that kind of dependency.</p>
+      <p class="mb-16">Rather than scrape an external corpus, NeuralNote synthesizes its own ten-melody training set with music21 — different keys, modes, and tempos — so the whole pipeline runs offline, deterministically, and without licensing concerns.</p>
+      <p>The model itself is intentionally modest: three LSTM layers, batch normalization, and dropout for regularization. It won't compose a symphony, but it will learn real structure from a small dataset, and you can watch every stage of that happen.</p>
+    </div>
+    <div class="panel">
+      <h3 style="font-size:1rem; margin-bottom:18px;">The pipeline, in order</h3>
+      <div class="timeline">
+        <div class="timeline-item">
+          <h4>Dataset</h4>
+          <p>10 MIDI files generated programmatically, spanning major and minor keys.</p>
+        </div>
+        <div class="timeline-item">
+          <h4>Preprocessing</h4>
+          <p>Notes and chords become integer tokens; sequences of 50 build the training windows.</p>
+        </div>
+        <div class="timeline-item">
+          <h4>Training</h4>
+          <p>A 3-layer LSTM (512 → 512 → 256 units) trains with early stopping and checkpointing.</p>
+        </div>
+        <div class="timeline-item">
+          <h4>Generation</h4>
+          <p>Temperature-controlled sampling produces a new sequence, rendered back to MIDI.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0;">
+  <div class="container">
+    <div class="section-head">
+      <span class="kicker">Built with</span>
+      <h2>The stack underneath the interface</h2>
+    </div>
+    <div class="card-grid">
+      <div class="card">
+        <h3>Flask</h3>
+        <p>Serves the pages and a small JSON API; background threads keep training and generation from blocking requests.</p>
+      </div>
+      <div class="card">
+        <h3>TensorFlow / Keras</h3>
+        <p>Defines and trains the LSTM model, saved in HDF5 format so it can be reloaded directly for inference.</p>
+      </div>
+      <div class="card">
+        <h3>music21</h3>
+        <p>Handles every MIDI read and write — parsing notes and chords in, and rendering generated tokens back out.</p>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
